@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Iris Flower Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            max-width: 90%;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #999;
+        }
+
+        h1 {
+            color: #2d6a4f;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #2d6a4f;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1b4332;
+        }
+
+        .result {
+            color: #2d6a4f;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Iris Flower Prediction</h1>
+    <p>Enter flower measurements below</p>
+
+    <form method="POST">
+
+        <input type="number" step="any"
+        name="sepal_length" placeholder="Sepal Length (cm)" required>
+
+        <input type="number" step="any"
+        name="sepal_width" placeholder="Sepal Width (cm)" required>
+
+        <input type="number" step="any"
+        name="petal_length" placeholder="Petal Length (cm)" required>
+
+        <input type="number" step="any"
+        name="petal_width" placeholder="Petal Width (cm)" required>
+
+        <br><br>
+
+        <button type="submit">Predict Flower</button>
+
+    </form>
+
+    {% if prediction %}
+        <div class="result">
+            <h2>Prediction: {{ prediction }}</h2>
+        </div>
+    {% endif %}
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
